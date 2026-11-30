@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Navy and gold come from the school logo, tuned to the approved homepage mockup. */
+@theme {
+  --color-school-navy: #26096b;
+  --color-school-violet: #3d1590;
+  --color-school-lilac: #5a41a5;
+  --color-school-lavender: #dbdbfb;
+  --color-school-gold: #f5c818;
+  --color-school-mist: #f6f8fe;
+  --font-sans: "Roboto", "Segoe UI", sans-serif;
+  --font-heading: "Figtree", "Segoe UI", sans-serif;
+  --font-condensed: "Oswald", "Arial Narrow", sans-serif;
+  --font-script: "Source Serif 4", Georgia, serif;
+  /* The bar on the gate monitor that shrinks for 5 seconds. */
+  --animate-gate-left: gate-left 5s linear forwards;
+  @keyframes gate-left {
+    from { width: 100%; }
+    to { width: 0; }
+  }
+}

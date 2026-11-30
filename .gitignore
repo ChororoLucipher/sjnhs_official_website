@@ -1,0 +1,13 @@
+# Secrets are never uploaded.
+.env
+.env.*
+*.pem
+*.key
+
+node_modules
+dist
+*.log
+*.local
+.claude/settings.local.json
+Thumbs.db
+.DS_Store

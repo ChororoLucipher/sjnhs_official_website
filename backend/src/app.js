@@ -1,0 +1,40 @@
+import cookieParser from 'cookie-parser'
+import express from 'express'
+import helmet from 'helmet'
+import { notFound } from './lib/errors.js'
+import { errorHandler, requireUser, sameOrigin } from './middleware/security.js'
+import { authRoutes } from './routes/authRoutes.js'
+import { gateRoutes } from './routes/gateRoutes.js'
+import { schoolRoutes } from './routes/schoolRoutes.js'
+import { studentRoutes } from './routes/studentRoutes.js'
+import { createAccountService } from './services/accountService.js'
+import { createGateService } from './services/gateService.js'
+import { createStudentService } from './services/studentService.js'
+
+// Services are passed in so tests can use stand-ins.
+export function createApp({ repo, auth, photos, config, clock }) {
+  const app = express()
+  const accounts = createAccountService({ repo, auth })
+  const students = createStudentService({ repo, photos })
+  const gate = createGateService({ repo, photos, clock })
+  const context = { repo, accounts, students, gate, config }
+
+  app.disable('x-powered-by')
+  app.use(helmet())
+  app.use(express.json({ limit: '100kb' }))
+  app.use(cookieParser())
+  app.use('/api', sameOrigin(config.frontendOrigin))
+  app.use('/api', (req, res, next) => {
+    res.set('Cache-Control', 'no-store')
+    next()
+  })
+
+  app.use('/api/auth', authRoutes(context))
+  app.use('/api', requireUser(repo, config))
+  app.use('/api/students', studentRoutes(context))
+  app.use('/api/gate', gateRoutes(context))
+  app.use('/api', schoolRoutes(context))
+  app.use((req, res, next) => next(notFound()))
+  app.use(errorHandler)
+  return app
+}
