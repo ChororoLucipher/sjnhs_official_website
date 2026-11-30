@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { newsPage } from '../data/site.js'
+import { eventPath } from '../data/events.js'
 import useAutoSlide from '../hooks/useAutoSlide.js'
 import Icon from './Icon.jsx'
 
@@ -53,10 +53,11 @@ function SlideText({ slide }) {
         {slide.description}
       </p>
       <Link
-        to={newsPage.to}
+        to={eventPath(slide)}
         className="mt-5 flex items-center gap-[0.75rem] rounded-full border-2 border-white px-6 py-2 text-lg font-medium hover:bg-white hover:text-school-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold xl:absolute xl:top-[24.4375rem] xl:mt-0 xl:h-[2.75rem] xl:px-[1.65rem] xl:py-0 xl:text-[1.3125rem]"
       >
         Read More
+        <span className="sr-only"> about {slide.titleLead} {slide.titleAccent}</span>
         <Icon name="arrowRight" className="size-[1.5rem]" />
       </Link>
     </div>

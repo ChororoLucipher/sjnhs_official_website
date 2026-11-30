@@ -6,6 +6,7 @@ import RoleGate from './layouts/RoleGate.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import AddStudentPage from './pages/AddStudentPage.jsx'
 import EditStudentPage from './pages/EditStudentPage.jsx'
+import EventPage from './pages/EventPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import GateMonitorPage from './pages/guard/GateMonitorPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
@@ -31,6 +32,7 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/events/:slug" element={<EventPage />} />
         <Route path="/faculty" element={<LoginPage />} />
         <Route path="/faculty/new-password" element={<NewPasswordPage />} />
         {comingSoonPages.map((page) => (
