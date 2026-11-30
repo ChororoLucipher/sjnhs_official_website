@@ -49,7 +49,7 @@ export default function ImportPage() {
       <Card className="mb-5">
         <div className="rounded-[0.625rem] border-2 border-dashed border-[#a9a3c9] p-6 text-center">
           <p className="mb-3">
-            {file ? <b>{file.name}</b> : 'Choose an .xlsx or .csv file, up to 5 MB.'}
+            {file ? <b>{file.name}</b> : 'Choose an .xlsx or .csv file, up to 4 MB.'}
             {rows && ` ${plural(rows.length, 'row')} found.`}
           </p>
           <input ref={inputRef} type="file" accept=".xlsx,.csv" aria-label="Student list" onChange={choose} className="hidden" />

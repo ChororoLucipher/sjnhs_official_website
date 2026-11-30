@@ -12,14 +12,15 @@ import { createGateService } from './services/gateService.js'
 import { createStudentService } from './services/studentService.js'
 
 // Services are passed in so tests can use stand-ins.
-export function createApp({ repo, auth, photos, config, clock }) {
-  const app = express()
+export function createApp({ repo, auth, photos, config, clock }, app = express()) {
   const accounts = createAccountService({ repo, auth })
   const students = createStudentService({ repo, photos })
   const gate = createGateService({ repo, photos, clock })
   const context = { repo, accounts, students, gate, config }
 
   app.disable('x-powered-by')
+  // Behind Vercel, the visitor's address is in a header that Vercel itself sets.
+  if (config.behindProxy) app.set('trust proxy', 1)
   app.use(helmet())
   app.use(express.json({ limit: '100kb' }))
   app.use(cookieParser())

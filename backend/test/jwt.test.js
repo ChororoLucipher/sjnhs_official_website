@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { after, beforeEach, describe, test } from 'node:test'
 import jwt from 'jsonwebtoken'
-import { createApp } from '../src/app.js'
+import { createApp } from '../src/createApp.js'
 import { createFakes, listen, ORIGIN, seed, testConfig } from './fakes.js'
 
 let server

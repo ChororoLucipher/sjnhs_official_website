@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { after, beforeEach, describe, test } from 'node:test'
-import { createApp } from '../src/app.js'
+import { createApp } from '../src/createApp.js'
 import { loadConfig } from '../src/config/config.js'
 import { importHeaders, parseCsv } from '../src/services/importer.js'
 import { createFakes, listen, ORIGIN, sampleStudent, seed, testConfig } from './fakes.js'
@@ -242,9 +242,9 @@ describe('photos', () => {
     assert.equal(student.photo_public_id, undefined)
     assert.equal(student.has_photo, true)
   })
-  test('rejects a disguised file and one over 5 MB', async () => {
+  test('rejects a disguised file and one over 4 MB', async () => {
     assert.equal((await send(Buffer.from('<script>alert(1)</script>'), 'photo.png')).status, 400)
-    assert.equal((await send(Buffer.concat([PNG, Buffer.alloc(5 * 1024 * 1024)]), 'big.png')).status, 400)
+    assert.equal((await send(Buffer.concat([PNG, Buffer.alloc(4 * 1024 * 1024)]), 'big.png')).status, 400)
   })
   test('cleans up when the reference cannot be saved', async () => {
     fakes.repo.updateStudent = async () => {

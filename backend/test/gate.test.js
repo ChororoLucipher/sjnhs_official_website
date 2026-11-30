@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { after, beforeEach, describe, test } from 'node:test'
-import { createApp } from '../src/app.js'
+import { createApp } from '../src/createApp.js'
 import { decideScan, schoolTime } from '../src/services/gateRules.js'
 import { createFakes, listen, ORIGIN, sampleStudent, seed, testConfig } from './fakes.js'
 

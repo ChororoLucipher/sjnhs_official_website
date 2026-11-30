@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from './Button.jsx'
 
-const MAX_BYTES = 5 * 1024 * 1024
+const MAX_BYTES = 4 * 1024 * 1024
 const TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 export default function PhotoPicker({ onChange, current }) {
@@ -17,7 +17,7 @@ export default function PhotoPicker({ onChange, current }) {
     const problem = !TYPES.includes(file.type)
       ? 'Choose a JPG, PNG or WebP photo.'
       : file.size > MAX_BYTES
-        ? 'The photo is larger than 5 MB.'
+        ? 'The photo is larger than 4 MB.'
         : null
     setError(problem)
     setPreview(problem ? null : URL.createObjectURL(file))
@@ -37,7 +37,7 @@ export default function PhotoPicker({ onChange, current }) {
         Choose photo
       </Button>
       <p className={`mt-2 text-sm ${error ? 'text-red-800' : 'text-school-lilac'}`} role={error ? 'alert' : undefined}>
-        {error ?? 'JPG, PNG or WebP, up to 5 MB. Saved privately in Cloudinary.'}
+        {error ?? 'JPG, PNG or WebP, up to 4 MB. Saved privately in Cloudinary.'}
       </p>
     </div>
   )

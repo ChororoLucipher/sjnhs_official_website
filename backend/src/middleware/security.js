@@ -76,7 +76,7 @@ export function parse(schema, value) {
 // Express finds error handlers by their four arguments.
 export function errorHandler(error, req, res, next) {
   if (res.headersSent) return next(error)
-  if (error.code === 'LIMIT_FILE_SIZE') error = badRequest('The file is larger than 5 MB.')
+  if (error.code === 'LIMIT_FILE_SIZE') error = badRequest('The file is larger than 4 MB.')
   if (error.type === 'entity.parse.failed') error = badRequest('The request could not be read.')
   if (error.type === 'entity.too.large') error = badRequest('The request is too large.')
   const known = error instanceof AppError

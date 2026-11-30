@@ -30,6 +30,12 @@ Also turn off public sign-ups in Supabase (Authentication settings). Accounts ar
 | `npm run recover-principal` | When the principal forgot their own password |
 | `npm test` | Run tests with stand-in services (no settings needed) |
 
+## Online (Vercel)
+
+- Two Vercel projects from this repository: root folder `frontend`, and root folder `backend`.
+- Add the settings above to the **backend** project only, except `PORT`. Set `FRONTEND_ORIGIN` to the website address, with no `/` at the end. Use a different `JWT_SECRET` from your computer's. Redeploy after changing a setting.
+- `frontend/vercel.json` sends `/api` to the backend's address. Change it there if that address changes.
+
 The files in `database/` are a record of what is already applied to `sjnhs-system`. Do not run them there again.
 
 Gate times are in `src/services/gateRules.js`.

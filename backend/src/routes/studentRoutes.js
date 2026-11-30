@@ -7,7 +7,7 @@ import { parse, requireRole } from '../middleware/security.js'
 import { checkImport } from '../services/importer.js'
 
 const TEMPLATE = fileURLToPath(new URL('../../assets/student-template.xlsx', import.meta.url))
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1 } })
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 4 * 1024 * 1024, files: 1 } })
 
 export function studentRoutes({ repo, students }) {
   const router = Router()

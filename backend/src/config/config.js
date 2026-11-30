@@ -19,6 +19,7 @@ export function loadConfig(env = process.env) {
   return {
     port: Number(env.PORT) || 5000,
     frontendOrigin: env.FRONTEND_ORIGIN,
+    behindProxy: Boolean(env.VERCEL), // Vercel sets this itself.
     jwtSecret: env.JWT_SECRET,
     secureCookies: env.FRONTEND_ORIGIN.startsWith('https://'),
     supabase: { url: env.SUPABASE_URL, publishableKey: env.SUPABASE_PUBLISHABLE_KEY, secretKey: env.SUPABASE_SECRET_KEY },
