@@ -60,6 +60,11 @@ export const sectionBody = z
 export const enrollBody = z.object({ student_ids: z.array(id).min(1, 'Choose at least one student.').max(200) })
 export const registerBody = z.object({ grade_level: gradeLevel, enroll_now: z.boolean().optional() })
 export const statusBody = z.object({ status: z.enum(['transferred', 'dropped']) })
+export const attendanceQuery = z.object({ range: z.enum(['day', 'week', 'month', 'year']), day: date.optional() })
+export const attendanceNamesQuery = z.object({ section: id, day: date })
+export const noClassBody = z
+  .object({ from: date, to: date, reason: text(120) })
+  .refine((d) => d.to >= d.from, { path: ['to'], message: 'Choose the same date or a later one.' })
 export const scanBody = z.object({ code: text(200) })
 export const searchQuery = z.object({
   q: z.string().trim().max(80).optional(),

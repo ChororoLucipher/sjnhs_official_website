@@ -119,6 +119,19 @@ export function createRepository({ url, secretKey }) {
         p_guard: guardId,
       }),
 
+    attendanceReport: ({ yearId, from, to, chartDays, now }) =>
+      rpc('attendance_report', { p_year: yearId, p_from: from, p_to: to, p_chart_days: chartDays, p_now: now }),
+    attendanceNames: ({ yearId, sectionId, day, now }) =>
+      rpc('attendance_names', { p_year: yearId, p_section: sectionId, p_day: day, p_now: now }),
+    listNoClassDays: (school_year_id) =>
+      unwrap(db.from('no_class_days').select('id, day, reason').match({ school_year_id }).order('day', { ascending: false })),
+    getNoClassDay: (school_year_id, day) => one('no_class_days', 'reason', { school_year_id, day }),
+    // Days already on the list are left as they are.
+    addNoClassDays: (rows) =>
+      unwrap(db.from('no_class_days').upsert(rows, { onConflict: 'school_year_id,day', ignoreDuplicates: true }).select('id')),
+    deleteNoClassDay: (id, school_year_id) =>
+      unwrap(db.from('no_class_days').delete().match({ id, school_year_id }).select('id, day').maybeSingle()),
+
     yearCounts: (p_year) => rpc('year_counts', { p_year }),
     audit: (entry) => unwrap(db.from('audit_logs').insert(entry)),
   }

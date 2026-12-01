@@ -15,7 +15,9 @@ import NewPasswordPage from './pages/NewPasswordPage.jsx'
 import EnrollPage from './pages/adviser/EnrollPage.jsx'
 import MySectionPage from './pages/adviser/MySectionPage.jsx'
 import PrintQrPage from './pages/adviser/PrintQrPage.jsx'
+import AttendancePage from './pages/principal/AttendancePage.jsx'
 import GuardsPage from './pages/principal/GuardsPage.jsx'
+import NoClassDaysPage from './pages/principal/NoClassDaysPage.jsx'
 import PasswordsPage from './pages/principal/PasswordsPage.jsx'
 import PrincipalDashboard from './pages/principal/PrincipalDashboard.jsx'
 import AdvisersPage from './pages/registrar/AdvisersPage.jsx'
@@ -72,6 +74,8 @@ export default function App() {
 
       <Route path="/principal" element={<AppLayout role="principal" />}>
         <Route index element={<PrincipalDashboard />} />
+        <Route path="attendance" element={<AttendancePage />} />
+        <Route path="no-class-days" element={<NoClassDaysPage />} />
         <Route path="guards" element={<GuardsPage />} />
         <Route path="passwords" element={<PasswordsPage />} />
         <Route path="*" element={<Navigate to="/principal" replace />} />

@@ -20,7 +20,8 @@ export async function listen(app) {
 }
 
 export function createFakes() {
-  const t = { profiles: [], sessions: [], years: [], sections: [], students: [], enrollments: [], scans: [], audit: [] }
+  const t = { profiles: [], sessions: [], years: [], sections: [], students: [], enrollments: [], scans: [], noClass: [], audit: [] }
+  const calls = []
   const passwords = new Map()
   const images = new Map()
   const open = (yearId) => {
@@ -165,6 +166,26 @@ export function createFakes() {
       t.scans.push({ id, student_id: studentId, school_year_id: yearId, scan_date, scanned_at: at, period, kind, recorded_by: guardId })
       return id
     },
+    // The real counting is in the database. These only record what was asked.
+    async attendanceReport(args) {
+      calls.push(args)
+      return { days: [], sections: [], first_scan: null }
+    },
+    attendanceNames: async () => [],
+    listNoClassDays: async (yearId) => t.noClass.filter((d) => d.school_year_id === yearId),
+    getNoClassDay: async (school_year_id, day) => find(t.noClass, { school_year_id, day }),
+    async addNoClassDays(rows) {
+      const added = rows
+        .filter((row) => !find(t.noClass, { school_year_id: row.school_year_id, day: row.day }))
+        .map((row) => ({ id: randomUUID(), ...row }))
+      t.noClass.push(...added)
+      return added
+    },
+    async deleteNoClassDay(id, school_year_id) {
+      const row = find(t.noClass, { id, school_year_id })
+      t.noClass = t.noClass.filter((d) => d !== row)
+      return row
+    },
     yearCounts: async (yearId) => ({
       sections: t.sections.filter((s) => s.school_year_id === yearId).length,
       by_grade: [7, 8, 9, 10, 11, 12].map((grade_level) => {
@@ -204,7 +225,7 @@ export function createFakes() {
     read: async (id) => images.get(id),
   }
 
-  return { repo, auth, photos, tables: t, images }
+  return { repo, auth, photos, tables: t, images, calls }
 }
 
 export const sampleStudent = (n, more = {}) => ({

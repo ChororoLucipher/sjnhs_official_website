@@ -39,6 +39,7 @@ export const api = {
   get: (path) => request('GET', path),
   post: (path, body, signal) => request('POST', path, body, signal),
   patch: (path, body) => request('PATCH', path, body),
+  delete: (path) => request('DELETE', path),
   upload(path, field, file) {
     const form = new FormData()
     form.append(field, file)

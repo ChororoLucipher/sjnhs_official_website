@@ -1,3 +1,4 @@
+import Button from '../../components/Button.jsx'
 import Card from '../../components/Card.jsx'
 import DataTable from '../../components/DataTable.jsx'
 import LoadState from '../../components/LoadState.jsx'
@@ -39,7 +40,8 @@ export default function PrincipalDashboard() {
                 />
               </Card>
               <Card title="Attendance">
-                <p>Time in, time out, present and absent counts will be planned and added in the attendance phase.</p>
+                <p className="mb-3.5">See present, absent and late counts, and absences per section.</p>
+                <Button to="/principal/attendance">Open attendance</Button>
               </Card>
             </div>
           </>

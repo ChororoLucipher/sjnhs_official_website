@@ -38,4 +38,4 @@ Also turn off public sign-ups in Supabase (Authentication settings). Accounts ar
 
 The files in `database/` are a record of what is already applied to `sjnhs-system`. Do not run them there again.
 
-Gate times are in `src/services/gateRules.js`.
+Gate times are in `src/services/gateRules.js`. Absent and late rules are in `attendance_rows`, last changed in `database/004_afternoon_time_out.sql`.

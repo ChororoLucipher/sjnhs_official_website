@@ -29,6 +29,8 @@ const menus = {
   ],
   principal: [
     ['Dashboard', '/principal'],
+    ['Attendance', '/principal/attendance'],
+    ['No-class days', '/principal/no-class-days'],
     ['Guards', '/principal/guards'],
     ['Reset passwords', '/principal/passwords'],
   ],

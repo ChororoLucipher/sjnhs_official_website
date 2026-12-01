@@ -3,11 +3,13 @@ import express from 'express'
 import helmet from 'helmet'
 import { notFound } from './lib/errors.js'
 import { errorHandler, requireUser, sameOrigin } from './middleware/security.js'
+import { attendanceRoutes } from './routes/attendanceRoutes.js'
 import { authRoutes } from './routes/authRoutes.js'
 import { gateRoutes } from './routes/gateRoutes.js'
 import { schoolRoutes } from './routes/schoolRoutes.js'
 import { studentRoutes } from './routes/studentRoutes.js'
 import { createAccountService } from './services/accountService.js'
+import { createAttendanceService } from './services/attendanceService.js'
 import { createGateService } from './services/gateService.js'
 import { createStudentService } from './services/studentService.js'
 
@@ -16,7 +18,8 @@ export function createApp({ repo, auth, photos, config, clock }, app = express()
   const accounts = createAccountService({ repo, auth })
   const students = createStudentService({ repo, photos })
   const gate = createGateService({ repo, photos, clock })
-  const context = { repo, accounts, students, gate, config }
+  const attendance = createAttendanceService({ repo, clock })
+  const context = { repo, accounts, students, gate, attendance, config }
 
   app.disable('x-powered-by')
   // Behind Vercel, the visitor's address is in a header that Vercel itself sets.
@@ -34,6 +37,7 @@ export function createApp({ repo, auth, photos, config, clock }, app = express()
   app.use('/api', requireUser(repo, config))
   app.use('/api/students', studentRoutes(context))
   app.use('/api/gate', gateRoutes(context))
+  app.use('/api', attendanceRoutes(context))
   app.use('/api', schoolRoutes(context))
   app.use((req, res, next) => next(notFound()))
   app.use(errorHandler)
