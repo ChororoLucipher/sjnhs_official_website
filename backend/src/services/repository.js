@@ -6,6 +6,7 @@ const STUDENT =
   'id, lrn, last_name, first_name, middle_name, suffix, sex, birthdate, house_street, barangay, municipality, province, guardian_name, guardian_contact, photo_public_id, qr_token, created_by, created_at'
 const YEAR = 'id, name, starts_on, ends_on, status'
 const SECTION = 'id, school_year_id, grade_level, name, strand, adviser_id'
+const ISSUANCE = 'id, type, year, number, title, link'
 const ENROLLMENT = 'student_id, school_year_id, grade_level, section_id, status'
 
 const uniqueMessages = {
@@ -14,6 +15,7 @@ const uniqueMessages = {
   school_years_name_key: 'This school year already exists.',
   sections_name_per_grade: 'This grade level already has a section with that name.',
   sections_one_per_adviser: 'This adviser already has a section this school year.',
+  issuances_number_once: 'This number is already used for this type and year.',
   profiles_email_key: 'This email already has an account.',
   profiles_one_principal: 'There is already an active principal account.',
 }
@@ -132,6 +134,19 @@ export function createRepository({ url, secretKey }) {
       unwrap(db.from('no_class_days').upsert(rows, { onConflict: 'school_year_id,day', ignoreDuplicates: true }).select('id')),
     deleteNoClassDay: (id, school_year_id) =>
       unwrap(db.from('no_class_days').delete().match({ id, school_year_id }).select('id, day').maybeSingle()),
+
+    // Newest first.
+    listIssuances: (type) => {
+      const query = db.from('issuances').select(ISSUANCE)
+      const chosen = type ? query.eq('type', type) : query
+      return unwrap(chosen.order('year', { ascending: false }).order('number', { ascending: false }))
+    },
+    getIssuance: (id) => one('issuances', ISSUANCE, { id }),
+    findIssuance: ({ type, year, number }) => one('issuances', 'id', { type, year, number }),
+    insertIssuance: (issuance) => unwrap(db.from('issuances').insert(issuance).select(ISSUANCE).single()),
+    updateIssuance: (id, patch) =>
+      unwrap(db.from('issuances').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', id)),
+    deleteIssuance: (id) => unwrap(db.from('issuances').delete().eq('id', id).select(ISSUANCE).maybeSingle()),
 
     yearCounts: (p_year) => rpc('year_counts', { p_year }),
     audit: (entry) => unwrap(db.from('audit_logs').insert(entry)),

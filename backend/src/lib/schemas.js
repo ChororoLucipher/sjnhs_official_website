@@ -65,6 +65,20 @@ export const attendanceNamesQuery = z.object({ section: id, day: date })
 export const noClassBody = z
   .object({ from: date, to: date, reason: text(120) })
   .refine((d) => d.to >= d.from, { path: ['to'], message: 'Choose the same date or a later one.' })
+const issuanceType = z.enum(['memorandum', 'order'], 'Choose memorandum or order.')
+const DIGITS = 'Enter digits only, such as 15.'
+export const issuanceQuery = z.object({ type: issuanceType })
+export const issuanceBody = z.object({
+  type: issuanceType,
+  year: z.coerce
+    .number('Enter a year.')
+    .int('Enter a year.')
+    .min(2000, 'Enter a year from 2000.')
+    .refine((year) => year <= new Date().getFullYear() + 1, 'This year is too far ahead.'),
+  number: z.coerce.number(DIGITS).int(DIGITS).min(1, DIGITS).max(9999, 'Use up to 4 digits.'),
+  title: text(200),
+  link: text(500),
+})
 export const scanBody = z.object({ code: text(200) })
 export const searchQuery = z.object({
   q: z.string().trim().max(80).optional(),

@@ -31,6 +31,7 @@ const menus = {
     ['Dashboard', '/principal'],
     ['Attendance', '/principal/attendance'],
     ['No-class days', '/principal/no-class-days'],
+    ['Issuances', '/principal/issuances'],
     ['Guards', '/principal/guards'],
     ['Reset passwords', '/principal/passwords'],
   ],

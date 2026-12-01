@@ -7,6 +7,7 @@ import AboutPage from './pages/AboutPage.jsx'
 import AddStudentPage from './pages/AddStudentPage.jsx'
 import EditStudentPage from './pages/EditStudentPage.jsx'
 import EventPage from './pages/EventPage.jsx'
+import IssuancesPage from './pages/IssuancesPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import GateMonitorPage from './pages/guard/GateMonitorPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
@@ -17,6 +18,7 @@ import MySectionPage from './pages/adviser/MySectionPage.jsx'
 import PrintQrPage from './pages/adviser/PrintQrPage.jsx'
 import AttendancePage from './pages/principal/AttendancePage.jsx'
 import GuardsPage from './pages/principal/GuardsPage.jsx'
+import ManageIssuancesPage from './pages/principal/ManageIssuancesPage.jsx'
 import NoClassDaysPage from './pages/principal/NoClassDaysPage.jsx'
 import PasswordsPage from './pages/principal/PasswordsPage.jsx'
 import PrincipalDashboard from './pages/principal/PrincipalDashboard.jsx'
@@ -34,6 +36,8 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/issuances/memorandum" element={<IssuancesPage key="memorandum" type="memorandum" />} />
+        <Route path="/issuances/orders" element={<IssuancesPage key="order" type="order" />} />
         <Route path="/events/:slug" element={<EventPage />} />
         <Route path="/faculty" element={<LoginPage />} />
         <Route path="/faculty/new-password" element={<NewPasswordPage />} />
@@ -76,6 +80,7 @@ export default function App() {
         <Route index element={<PrincipalDashboard />} />
         <Route path="attendance" element={<AttendancePage />} />
         <Route path="no-class-days" element={<NoClassDaysPage />} />
+        <Route path="issuances" element={<ManageIssuancesPage />} />
         <Route path="guards" element={<GuardsPage />} />
         <Route path="passwords" element={<PasswordsPage />} />
         <Route path="*" element={<Navigate to="/principal" replace />} />

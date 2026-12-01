@@ -20,7 +20,7 @@ export async function listen(app) {
 }
 
 export function createFakes() {
-  const t = { profiles: [], sessions: [], years: [], sections: [], students: [], enrollments: [], scans: [], noClass: [], audit: [] }
+  const t = { profiles: [], sessions: [], years: [], sections: [], students: [], enrollments: [], scans: [], noClass: [], issuances: [], audit: [] }
   const calls = []
   const passwords = new Map()
   const images = new Map()
@@ -185,6 +185,24 @@ export function createFakes() {
     async deleteNoClassDay(id, school_year_id) {
       const row = find(t.noClass, { id, school_year_id })
       t.noClass = t.noClass.filter((d) => d !== row)
+      return row
+    },
+    listIssuances: async (type) =>
+      t.issuances
+        .filter((i) => !type || i.type === type)
+        .sort((a, b) => b.year - a.year || b.number - a.number)
+        .map(({ id, type: kind, year, number, title, link }) => ({ id, type: kind, year, number, title, link })),
+    getIssuance: async (id) => find(t.issuances, { id }),
+    findIssuance: async ({ type, year, number }) => find(t.issuances, { type, year, number }),
+    async insertIssuance(issuance) {
+      const row = { id: randomUUID(), ...issuance }
+      t.issuances.push(row)
+      return row
+    },
+    updateIssuance: async (id, patch) => void patchRow(t.issuances, id, patch),
+    async deleteIssuance(id) {
+      const row = find(t.issuances, { id })
+      t.issuances = t.issuances.filter((i) => i !== row)
       return row
     },
     yearCounts: async (yearId) => ({

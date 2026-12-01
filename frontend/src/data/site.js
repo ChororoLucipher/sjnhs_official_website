@@ -41,7 +41,7 @@ export const socialLinks = [
   { label: 'Email', icon: 'mail', url: null },
 ]
 
-const finishedPages = ['/', '/about', '/faculty']
+const finishedPages = ['/', '/about', '/faculty', '/issuances/memorandum', '/issuances/orders']
 
 // Pages that are linked but do not have content yet.
 export const comingSoonPages = [
