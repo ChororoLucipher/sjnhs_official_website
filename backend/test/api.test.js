@@ -58,6 +58,20 @@ describe('login and sessions', () => {
     assert.equal(fakes.tables.sessions[0].token_hash.length, 64)
     assert.ok(!res.cookie.includes(fakes.tables.sessions[0].token_hash))
   })
+  test('login returns what the first page needs, in one request', async () => {
+    const { data: adviser } = await login('adviser')
+    assert.equal(adviser.user.role, 'adviser')
+    assert.equal(adviser.school_year.id, data.year.id)
+    assert.equal(adviser.section.id, data.sectionA.id)
+    assert.equal((await login('principal')).data.section, null)
+  })
+  test('refuses a login whose password and profile belong to different users', async () => {
+    const original = fakes.auth.verifyPassword
+    fakes.auth.verifyPassword = async () => ({ userId: data.principal.id, closed: Promise.resolve() })
+    assert.equal((await login('adviser')).status, 401)
+    assert.equal(fakes.tables.sessions.length, 0)
+    fakes.auth.verifyPassword = original
+  })
   test('rejects wrong passwords, inactive users, missing cookies and ended sessions', async () => {
     assert.equal((await login('registrar', 'wrong-password')).status, 401)
     data.adviser.is_active = false

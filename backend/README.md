@@ -34,6 +34,7 @@ Also turn off public sign-ups in Supabase (Authentication settings). Accounts ar
 
 - Two Vercel projects from this repository: root folder `frontend`, and root folder `backend`.
 - Add the settings above to the **backend** project only, except `PORT`. Set `FRONTEND_ORIGIN` to the website address, with no `/` at the end. Use a different `JWT_SECRET` from your computer's. Redeploy after changing a setting.
+- `backend/vercel.json` runs the backend in Singapore (`sin1`), beside the Supabase database. Running it far from the database makes every page slow.
 - `frontend/vercel.json` sends `/api` to the backend's address. Change it there if that address changes.
 
 The files in `database/` are a record of what is already applied to `sjnhs-system`. Do not run them there again.

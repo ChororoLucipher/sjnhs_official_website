@@ -2,15 +2,20 @@ import { badRequest, notFound, unauthorized } from '../lib/errors.js'
 
 export function createAccountService({ repo, auth }) {
   return {
+    // Reads the profile while the password is being checked. It is used only if they belong to the same user.
     async logIn(email, password) {
-      const userId = await auth.verifyPassword(email, password)
-      const profile = userId ? await repo.getProfile(userId) : null
-      if (!profile?.is_active) throw unauthorized('The email or password is incorrect.')
-      return profile
+      const [verified, profile] = await Promise.all([auth.verifyPassword(email, password), repo.getProfileByEmail(email)])
+      if (!verified || profile?.id !== verified.userId || !profile.is_active) {
+        await verified?.closed
+        throw unauthorized('The email or password is incorrect.')
+      }
+      return { user: profile, closed: verified.closed }
     },
 
     async changeOwnPassword(user, newPassword) {
-      if (await auth.verifyPassword(user.email, newPassword)) throw badRequest('Choose a password different from the current one.')
+      const same = await auth.verifyPassword(user.email, newPassword)
+      await same?.closed
+      if (same) throw badRequest('Choose a password different from the current one.')
       await auth.setPassword(user.id, newPassword)
       await repo.updateProfile(user.id, { must_change_password: false })
       await repo.deleteUserSessions(user.id)

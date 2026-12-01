@@ -42,6 +42,7 @@ export function createFakes() {
   }
 
   const repo = {
+    getProfileByEmail: async (email) => find(t.profiles, { email }),
     getProfile: async (id) => find(t.profiles, { id }),
     listProfiles: async () => [...t.profiles],
     async insertProfile(profile) {
@@ -203,7 +204,7 @@ export function createFakes() {
   const auth = {
     async verifyPassword(email, password) {
       const profile = find(t.profiles, { email })
-      return profile && passwords.get(profile.id) === password ? profile.id : null
+      return profile && passwords.get(profile.id) === password ? { userId: profile.id, closed: Promise.resolve() } : null
     },
     async createUser(email, password) {
       unique(t.profiles, (p) => p.email === email, 'This email already has an account.')

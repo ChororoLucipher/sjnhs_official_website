@@ -109,11 +109,13 @@ export function schoolRoutes({ repo, accounts, students }) {
 
   router.get('/dashboard', requireRole('registrar', 'principal'), async (req, res) => {
     const year = await repo.getActiveYear()
-    const [profiles, counts] = await Promise.all([repo.listProfiles(), year ? repo.yearCounts(year.id) : null])
-    const waiting =
+    const [profiles, counts, waiting] = await Promise.all([
+      repo.listProfiles(),
+      year ? repo.yearCounts(year.id) : null,
       year && req.user.role === 'registrar'
-        ? await repo.searchStudents({ yearId: year.id, status: 'registered', limit: 10, offset: 0 })
-        : null
+        ? repo.searchStudents({ yearId: year.id, status: 'registered', limit: 10, offset: 0 })
+        : null,
+    ])
     res.json({
       school_year: year,
       sections: counts?.sections ?? 0,

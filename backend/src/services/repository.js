@@ -46,6 +46,7 @@ export function createRepository({ url, secretKey }) {
   const one = (table, columns, match) => unwrap(db.from(table).select(columns).match(match).maybeSingle())
 
   return {
+    getProfileByEmail: (email) => one('profiles', PROFILE, { email }),
     getProfile: (id) => one('profiles', PROFILE, { id }),
     listProfiles: () => unwrap(db.from('profiles').select(PROFILE).order('last_name').order('first_name')),
     insertProfile: (profile) => unwrap(db.from('profiles').insert(profile).select(PROFILE).single()),
@@ -148,6 +149,8 @@ export function createAuthProvider({ url, publishableKey, secretKey }) {
   }
 
   return {
+    // Returns the user's id, or null when the password is wrong. `closed` ends when Supabase's own unused
+    // session is closed, so the caller can do other work meanwhile.
     async verifyPassword(email, password) {
       const client = createClient(url, publishableKey, noStore)
       const { data, error } = await client.auth.signInWithPassword({ email, password })
@@ -155,8 +158,7 @@ export function createAuthProvider({ url, publishableKey, secretKey }) {
         if (error.status === 400) return null
         throw Object.assign(new AppError(503, 'AUTH', 'Login is unavailable right now. Try again.'), { cause: error })
       }
-      await client.auth.signOut({ scope: 'local' }).catch(() => {})
-      return data.user.id
+      return { userId: data.user.id, closed: client.auth.signOut({ scope: 'local' }).catch(() => {}) }
     },
     createUser: async (email, password) => check(await admin.createUser({ email, password, email_confirm: true })).user.id,
     setPassword: async (id, password) => void check(await admin.updateUserById(id, { password })),

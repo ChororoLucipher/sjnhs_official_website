@@ -21,13 +21,19 @@ const loginLimits = () => [
 
 export function authRoutes({ repo, accounts, config }) {
   const router = Router()
+  // What the website needs to open the user's first page.
+  async function sessionData(user) {
+    const year = await repo.getActiveYear()
+    const section = year && user.role === 'adviser' ? await repo.getAdviserSection(year.id, user.id) : null
+    return { user, school_year: year, section }
+  }
   const anyUser = requireUser(repo, config, { allowPasswordChange: true })
 
   router.post('/login', ...loginLimits(), async (req, res) => {
     const { email, password } = parse(schemas.loginBody, req.body)
-    const user = await accounts.logIn(email, password)
-    await startSession(res, repo, user, config)
-    res.json({ user })
+    const { user, closed } = await accounts.logIn(email, password)
+    const [data] = await Promise.all([sessionData(user), startSession(res, repo, user, config), closed])
+    res.json(data)
   })
 
   router.post('/logout', async (req, res) => {
@@ -35,11 +41,7 @@ export function authRoutes({ repo, accounts, config }) {
     res.status(204).end()
   })
 
-  router.get('/me', anyUser, async (req, res) => {
-    const year = await repo.getActiveYear()
-    const section = year && req.user.role === 'adviser' ? await repo.getAdviserSection(year.id, req.user.id) : null
-    res.json({ user: req.user, school_year: year, section })
-  })
+  router.get('/me', anyUser, async (req, res) => res.json(await sessionData(req.user)))
 
   // Sent while someone is using a page without loading data, such as filling in a form.
   router.post('/active', anyUser, (req, res) => res.status(204).end())

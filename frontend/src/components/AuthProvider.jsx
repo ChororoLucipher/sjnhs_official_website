@@ -37,8 +37,9 @@ export default function AuthProvider({ children }) {
       async logIn(credentials) {
         checking.current = false
         setSession((current) => (current.status === 'loading' ? loggedOut : current))
-        await api.post('/auth/login', credentials)
-        return refresh()
+        const { user, school_year: schoolYear, section } = await api.post('/auth/login', credentials)
+        setSession({ status: 'in', user, schoolYear, section })
+        return user
       },
       async logOut() {
         await api.post('/auth/logout')
