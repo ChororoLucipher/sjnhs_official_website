@@ -10,7 +10,7 @@ export const officeStaff = [
     { name: 'Christopher A. Ilaga', position: 'School Counselor Associate I' },
   { name: 'Reina G. Estareja', position: 'Senior Bookkeeper' },
   { name: 'Joeanna C. Engua', position: 'Administrative Assistant III' },
-  { name: 'Ma. Terresa B. Jasareno', position: 'Administrative Assistant II' },
+  { name: 'Ma. Teresa B. Jasareno', position: 'Administrative Assistant II' },
   { name: 'Efren D. Ermino', position: 'Utility' },
   { name: 'Alfredo M. Castro', position: 'Guard' },
   { name: 'Daryl D. Peralta', position: 'Utility' },
