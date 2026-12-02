@@ -7,6 +7,7 @@ import AboutPage from './pages/AboutPage.jsx'
 import AddStudentPage from './pages/AddStudentPage.jsx'
 import EditStudentPage from './pages/EditStudentPage.jsx'
 import EventPage from './pages/EventPage.jsx'
+import IssuancePage from './pages/IssuancePage.jsx'
 import IssuancesPage from './pages/IssuancesPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import GateMonitorPage from './pages/guard/GateMonitorPage.jsx'
@@ -38,6 +39,8 @@ export default function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/issuances/memorandum" element={<IssuancesPage key="memorandum" type="memorandum" />} />
         <Route path="/issuances/orders" element={<IssuancesPage key="order" type="order" />} />
+        <Route path="/issuances/memorandum/:year/:number" element={<IssuancePage type="memorandum" />} />
+        <Route path="/issuances/orders/:year/:number" element={<IssuancePage type="order" />} />
         <Route path="/events/:slug" element={<EventPage />} />
         <Route path="/faculty" element={<LoginPage />} />
         <Route path="/faculty/new-password" element={<NewPasswordPage />} />

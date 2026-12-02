@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import Field from '../components/Field.jsx'
 import LoadState from '../components/LoadState.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import PdfLink from '../components/PdfLink.jsx'
-import { findIssuances, issuanceName, issuanceTypes, yearOptions } from '../data/issuances.js'
+import { findIssuances, issuanceName, issuancePath, issuanceTypes, yearOptions } from '../data/issuances.js'
 import useLoad from '../hooks/useLoad.js'
 
 // The public list of memorandums, or of orders.
@@ -33,10 +34,13 @@ export default function IssuancesPage({ type }) {
                 <ul className="mt-2 divide-y divide-school-lavender rounded-[0.75rem] border border-school-lavender bg-white">
                   {shown.map((item) => (
                     <li key={item.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between xl:px-[1.4rem]">
-                      <div className="min-w-0">
-                        <p className="font-heading font-bold text-school-lilac xl:text-[1.1rem]">{issuanceName(item)}</p>
-                        <h2 className="text-lg font-semibold break-words xl:text-[1.25rem]">{item.title}</h2>
-                      </div>
+                      <Link
+                        to={issuancePath(item)}
+                        className="group min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-school-gold"
+                      >
+                        <span className="block font-heading font-bold text-school-lilac xl:text-[1.1rem]">{issuanceName(item)}</span>
+                        <span className="block text-lg font-semibold break-words group-hover:underline xl:text-[1.25rem]">{item.title}</span>
+                      </Link>
                       <PdfLink item={item} name={issuanceName(item)} />
                     </li>
                   ))}

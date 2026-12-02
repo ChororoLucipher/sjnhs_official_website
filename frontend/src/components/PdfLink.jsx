@@ -1,7 +1,7 @@
 import Icon from './Icon.jsx'
 
 // Opens the PDF in Google Drive, in a new tab.
-export default function PdfLink({ item, name, small = false }) {
+export default function PdfLink({ item, name, small = false, label = 'Open PDF' }) {
   return (
     <a
       href={item.link}
@@ -12,7 +12,7 @@ export default function PdfLink({ item, name, small = false }) {
       }`}
     >
       <Icon name="document" className={small ? 'size-4' : 'size-5'} />
-      Open PDF
+      {label}
       <span className="sr-only"> of {name}, opens in a new tab</span>
     </a>
   )

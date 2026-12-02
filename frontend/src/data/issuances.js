@@ -1,8 +1,12 @@
 export const issuanceTypes = {
-  memorandum: { label: 'Memorandum', title: 'Memorandum', plural: 'memorandums' },
-  order: { label: 'Order', title: 'Orders', plural: 'orders' },
+  memorandum: { label: 'Memorandum', title: 'Memorandum', plural: 'memorandums', path: '/issuances/memorandum' },
+  order: { label: 'Order', title: 'Orders', plural: 'orders', path: '/issuances/orders' },
 }
 export const issuanceName = (item) => `${issuanceTypes[item.type].label} No. ${item.number}, s. ${item.year}`
+
+export const issuancePath = (item) => `${issuanceTypes[item.type].path}/${item.year}/${item.number}`
+// Google Drive's own viewer, shown inside the page.
+export const previewLink = (item) => item.link.replace(/\/view(\?|$)/, '/preview$1')
 
 export function findIssuances(items, { text = '', year = '' }) {
   const search = text.trim().toLowerCase()
