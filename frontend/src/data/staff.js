@@ -33,7 +33,7 @@ export const teams = [
       { name: 'Irish Joy Jao', position: 'Teacher I' },
       { name: 'Myra E. Ortiz', position: 'Teacher I' },
       { name: 'Rhodora Relata', position: 'Teacher I' },
-      { name: 'Ralph Arthur Jarabejo', position: 'Teacher I' },
+      { name: 'Ralph Arthur E. Jarabejo', position: 'Teacher I' },
       { name: 'Marites Duque', position: 'Teacher I' },
       { name: 'Myrna Docot', position: 'Teacher III' },
       { name: 'Marjorie H. Deniega', position: 'Teacher III' },
