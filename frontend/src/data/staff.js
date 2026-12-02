@@ -29,7 +29,7 @@ export const teams = [
       { name: 'Nenette B. Hayagan', position: 'Teacher VI' },
       { name: 'Maricel B. Jebulan', position: 'Teacher III' },
       { name: 'Agnes E. Ayo', position: 'Teacher III' },
-      { name: 'Anna Marie A. Jao', position: 'Teacher III' },
+      { name: 'Anna Marie A. Jao', position: 'Teacher I' },
       { name: 'Irish Joy Jao', position: 'Teacher I' },
       { name: 'Myra E. Ortiz', position: 'Teacher I' },
       { name: 'Rhodora Relata', position: 'Teacher I' },
@@ -39,7 +39,7 @@ export const teams = [
       { name: 'Marjorie H. Deniega', position: 'Teacher III' },
       { name: 'Gregorio Erandio Jr.', position: 'Teacher III' },
       { name: 'Ronalyn H. Laguna', position: 'Teacher III' },
-      { name: 'Angelica D. Niebres', position: 'Teacher III' },
+      { name: 'Angelica D. Niebres', position: 'Teacher I' },
     ],
   },
   {
