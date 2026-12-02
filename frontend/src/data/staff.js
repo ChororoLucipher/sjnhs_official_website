@@ -6,11 +6,11 @@ export const principal = { name: 'Arnel David E. Duka Jr', position: 'Principal 
 
 export const officeStaff = [
   { name: 'Lino F. Perez', position: 'Administrative Officer II' },
-  { name: 'Reina G. Estareja', position: 'Senior Bookkeeper' },
-  { name: 'Joenna C. Engua', position: 'Administrative Assistant III' },
-  { name: 'Ma. Terresa B. Jasareno', position: 'Administrative Assistant II' },
-  { name: 'Christopher A. Ilaga', position: 'School Counselor Associate I' },
   { name: 'Resan L. Bangate', position: 'Project Development Officer I' },
+    { name: 'Christopher A. Ilaga', position: 'School Counselor Associate I' },
+  { name: 'Reina G. Estareja', position: 'Senior Bookkeeper' },
+  { name: 'Joeanna C. Engua', position: 'Administrative Assistant III' },
+  { name: 'Ma. Terresa B. Jasareno', position: 'Administrative Assistant II' },
   { name: 'Efren D. Ermino', position: 'Utility' },
   { name: 'Alfredo M. Castro', position: 'Guard' },
   { name: 'Daryl D. Peralta', position: 'Utility' },
@@ -39,6 +39,7 @@ export const teams = [
       { name: 'Marjorie H. Deniega', position: 'Teacher III' },
       { name: 'Gregorio Erandio Jr.', position: 'Teacher III' },
       { name: 'Ronalyn H. Laguna', position: 'Teacher III' },
+      { name: 'Angelica D. Niebres', position: 'Teacher III' },
     ],
   },
   {
@@ -61,10 +62,10 @@ export const teams = [
       { name: 'Elsie E. Laguidao', position: 'Teacher III' },
       { name: 'Jobert F. Mendoza', position: 'Teacher III' },
       { name: 'Adrian O. Hitosis', position: 'Teacher II' },
-      { name: 'Rochiel B. Fulgar', position: 'Teacher II' },
+      { name: 'Rochiel G. Fulgar', position: 'Teacher II' },
       { name: 'Leo E. Salimbacod', position: 'Teacher II' },
-      { name: 'Kenneth B. Liwanag', position: 'Teacher I' },
-      { name: 'Julie H. Dichoso', position: 'Teacher I' },
+      { name: 'Kenneth P. Liwanag', position: 'Teacher I' },
+      { name: 'Julie Ann H. Dichoso', position: 'Teacher I' },
     ],
   },
 ]
