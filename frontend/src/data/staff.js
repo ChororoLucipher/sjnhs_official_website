@@ -47,10 +47,10 @@ export const teams = [
     members: [
       { name: 'Eva E. Sibongga', position: 'Teacher VI' },
       { name: 'Erma O. Toquero', position: 'Teacher III' },
-      { name: 'Jenina B. Ocbian', position: 'Teacher III' },
+      { name: 'Jenina G. Ocbian', position: 'Teacher III' },
       { name: 'Alberto B. Luzuriaga Jr.', position: 'Teacher I' },
       { name: 'Rowena E. Go', position: 'Teacher I' },
-      { name: 'Emelda H. Llabore', position: 'Teacher III' },
+      { name: 'Ma.Imelda H. Llabore', position: 'Teacher III' },
       { name: 'Maricar H. Gloariane', position: 'Teacher II' },
       { name: 'Aiza May R. Rosas', position: 'Teacher III' },
       { name: 'Rizaline C. Jaynario', position: 'Teacher III' },
