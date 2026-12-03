@@ -60,7 +60,7 @@ export const teams = [
     leader: { name: 'Harvy B. Fernandez', position: 'Senior High School Coordinator / Teacher II' },
     members: [
       { name: 'Elsie E. Laguidao', position: 'Teacher III' },
-      { name: 'Jobert F. Mendoza', position: 'Teacher III' },
+      { name: 'Jobert F. Mendoza', position: 'Special Science Teacher I' },
       { name: 'Adrian O. Hitosis', position: 'Teacher II' },
       { name: 'Rochiel G. Fulgar', position: 'Teacher II' },
       { name: 'Leo E. Salimbacod', position: 'Teacher II' },
