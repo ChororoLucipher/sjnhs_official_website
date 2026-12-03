@@ -20,12 +20,14 @@ const menus = {
     ['Advisers', '/registrar/advisers'],
     ['Sections', '/registrar/sections'],
     ['School years', '/registrar/school-years'],
+    ['Update profile', '/registrar/profile'],
   ],
   adviser: [
     ['My section', '/adviser'],
     ['Enroll students', '/adviser/enroll'],
     ['Add student', '/adviser/add-student'],
     ['Print QR codes', '/adviser/qr-codes'],
+    ['Update profile', '/adviser/profile'],
   ],
   principal: [
     ['Dashboard', '/principal'],

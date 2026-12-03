@@ -11,10 +11,12 @@ export default function HomePage() {
       <h1 className="sr-only">{school.name}</h1>
       <HeroBanner slides={events} />
       <div className="px-4 pt-10 pb-6 xl:px-[2.5rem] xl:pt-[1.875rem] xl:pb-0">
-        <DepEdCards />
-        <div className="mt-8 grid gap-8 xl:mt-[1.125rem] xl:grid-cols-[871fr_681fr] xl:gap-[2.375rem]">
+        <div className="grid gap-8 xl:grid-cols-[871fr_681fr] xl:gap-[2.375rem]">
           <LatestNews />
           <QuickLinks />
+        </div>
+        <div className="mt-12 xl:mt-[2.25rem]">
+          <DepEdCards />
         </div>
       </div>
     </>

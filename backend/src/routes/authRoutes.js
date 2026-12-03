@@ -2,7 +2,7 @@ import { Router } from 'express'
 import { ipKeyGenerator, rateLimit } from 'express-rate-limit'
 import { forbidden } from '../lib/errors.js'
 import * as schemas from '../lib/schemas.js'
-import { endSession, parse, requireUser, startSession } from '../middleware/security.js'
+import { endSession, parse, requireRole, requireUser, startSession } from '../middleware/security.js'
 
 const tooMany = { error: { code: 'TOO_MANY', message: 'Too many attempts. Wait 15 minutes, then try again.' } }
 
@@ -45,6 +45,21 @@ export function authRoutes({ repo, accounts, config }) {
 
   // Sent while someone is using a page without loading data, such as filling in a form.
   router.post('/active', anyUser, (req, res) => res.status(204).end())
+
+  // The registrar and advisers may change their own name. Email and password cannot be changed here.
+  router.patch('/profile', requireUser(repo, config), requireRole('registrar', 'adviser'), async (req, res) => {
+    const { first_name, last_name } = parse(schemas.profileBody, req.body)
+    const before = `${req.user.first_name} ${req.user.last_name}`
+    await repo.updateProfile(req.user.id, { first_name, last_name })
+    await repo.audit({
+      actor_id: req.user.id,
+      action: 'update_name',
+      entity: 'profile',
+      entity_id: req.user.id,
+      details: { from: before, to: `${first_name} ${last_name}` },
+    })
+    res.status(204).end()
+  })
 
   // Only for a required change, at first login or after a reset.
   router.post('/change-password', anyUser, async (req, res) => {

@@ -40,6 +40,11 @@ export const newStudent = studentFields.extend({ grade_level: gradeLevel, enroll
 export const loginBody = z.object({ email, password: z.string().min(1, 'This is required.').max(72) })
 export const changePasswordBody = z.object({ new_password: password })
 export const resetPasswordBody = z.object({ temporary_password: password })
+// Only the name. Anything else, such as an email or password, is refused.
+export const profileBody = z.strictObject(
+  { first_name: text(), last_name: text() },
+  { error: (issue) => (issue.code === 'unrecognized_keys' ? 'Only your first and last name can be changed.' : undefined) },
+)
 export const newUser = z.object({ first_name: text(), last_name: text(), email, temporary_password: password })
 export const activeStatus = z.object({ is_active: z.boolean() })
 export const newYear = z

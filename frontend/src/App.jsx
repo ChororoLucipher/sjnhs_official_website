@@ -13,6 +13,7 @@ import HomePage from './pages/HomePage.jsx'
 import GateMonitorPage from './pages/guard/GateMonitorPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import MessagePage from './pages/MessagePage.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
 import NewPasswordPage from './pages/NewPasswordPage.jsx'
 import EnrollPage from './pages/adviser/EnrollPage.jsx'
 import MySectionPage from './pages/adviser/MySectionPage.jsx'
@@ -67,6 +68,7 @@ export default function App() {
         <Route path="advisers" element={<AdvisersPage />} />
         <Route path="sections" element={<SectionsPage />} />
         <Route path="school-years" element={<SchoolYearsPage />} />
+        <Route path="profile" element={<ProfilePage />} />
         <Route path="*" element={<Navigate to="/registrar" replace />} />
       </Route>
 
@@ -75,6 +77,7 @@ export default function App() {
         <Route path="enroll" element={<EnrollPage />} />
         <Route path="add-student" element={<AddStudentPage />} />
         <Route path="qr-codes" element={<PrintQrPage />} />
+        <Route path="profile" element={<ProfilePage />} />
         <Route path="students/:id/edit" element={<EditStudentPage />} />
         <Route path="*" element={<Navigate to="/adviser" replace />} />
       </Route>
